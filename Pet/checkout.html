@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container my-5">
+  <h2>Your Selected Items</h2>
+  <ul id="checkout-list" class="list-group mb-3"></ul>
+  <h4>Total: ₹<span id="checkout-total">0</span></h4>
+  <button class="btn btn-success w-100 mt-3" onclick="goToPayment()">Make Payment</button>
+
+  <script>
+    function loadCheckout() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const list = document.getElementById("checkout-list");
+      const totalEl = document.getElementById("checkout-total");
+      let total = 0;
+      list.innerHTML = '';
+      cart.forEach(item => {
+        total += item.price;
+        list.innerHTML += `<li class="list-group-item d-flex justify-content-between"><span>${item.name}</span><span>₹${item.price}</span></li>`;
+      });
+      totalEl.textContent = total;
+    }
+
+    function goToPayment() {
+      window.location.href = "payment.html";
+    }
+
+    loadCheckout();
+  </script>
+</body>
+</html>

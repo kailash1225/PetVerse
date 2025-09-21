@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buying Pets</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: #f9f9f9;
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .btn-cart, .btn-buy {
+      width: 48%;
+    }
+    /* Floating Cart Button */
+    #floatingCart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: #0d6efd;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    /* Cart Modal Styling */
+    .cart-modal {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      width: 300px;
+      max-height: 400px;
+      overflow-y: auto;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body class="container my-5">
+
+  <h2 class="mb-4">🐾 Buying Pets</h2>
+  <div class="row">
+
+    <!-- Pet Card -->
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <img src="https://placedog.net/400/300?id=1" class="card-img-top" alt="Bella">
+        <div class="card-body text-center">
+          <h5 class="card-title">Bella (Lab)</h5>
+          <p>Age: 2yrs | Gender: F | Price: ₹12,000</p>
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-cart" onclick="addToCart('Bella (Lab)', 12000)">Add to Cart</button>
+            <button class="btn btn-success btn-buy" onclick="buyNow('Bella (Lab)', 12000)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Another Pet -->
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <img src="https://placedog.net/400/300?id=2" class="card-img-top" alt="Charlie">
+        <div class="card-body text-center">
+          <h5 class="card-title">Charlie (Beagle)</h5>
+          <p>Age: 1.5yrs | Gender: M | Price: ₹15,000</p>
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-cart" onclick="addToCart('Charlie (Beagle)', 15000)">Add to Cart</button>
+            <button class="btn btn-success btn-buy" onclick="buyNow('Charlie (Beagle)', 15000)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Another Pet -->
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <img src="https://placekitten.com/400/300" class="card-img-top" alt="Luna">
+        <div class="card-body text-center">
+          <h5 class="card-title">Luna (Persian Cat)</h5>
+          <p>Age: 3yrs | Gender: F | Price: ₹8,000</p>
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-cart" onclick="addToCart('Luna (Persian Cat)', 8000)">Add to Cart</button>
+            <button class="btn btn-success btn-buy" onclick="buyNow('Luna (Persian Cat)', 8000)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Cart -->
+  <div id="floatingCart" onclick="toggleCart()">🛒<span id="cartCount" class="badge bg-danger ms-1">0</span></div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="cart-modal">
+    <h5>Your Cart</h5>
+    <ul id="cart-list" class="list-group mb-3"></ul>
+    <h6>Total: ₹<span id="cart-total">0</span></h6>
+    <button class="btn btn-success w-100 mt-2" onclick="checkout()">Checkout</button>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById('cart-list');
+      const cartTotal = document.getElementById('cart-total');
+      const cartCount = document.getElementById('cartCount');
+
+      cartList.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartList.innerHTML += `
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            ${item.name} - ₹${item.price}
+            <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})">X</button>
+          </li>`;
+      });
+
+      cartTotal.textContent = total;
+      cartCount.textContent = cart.length;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function buyNow(name, price) {
+      alert(`You selected to buy ${name} for ₹${price}. Redirecting to checkout...`);
+      // You can redirect to a checkout/payment page
+    }
+
+    function toggleCart() {
+      const cartModal = document.getElementById('cartModal');
+      cartModal.style.display = cartModal.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function checkout() {
+      if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+      }
+      alert(`Proceeding to checkout with ${cart.length} items!`);
+    }
+  </script>
+</body>
+</html>
